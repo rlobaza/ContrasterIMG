@@ -27,6 +27,9 @@ namespace ContrasterIMG
         [DllImport("ContrasterIMG.Algorithm.Cpp.dll", EntryPoint = "changeContrast", CallingConvention = CallingConvention.Cdecl)]
         internal static extern void ChangeContrastCpp([In, Out] byte[] pixels, int img_width, int img_height, double contrast, ref int progress, int start_row, int end_row);
 
+        [DllImport("ContrasterIMG.Algorithm.Asm.dll", EntryPoint = "changeContrastAsm", CallingConvention = CallingConvention.Cdecl)]
+        internal static extern void ChangeContrastAsm([In, Out] byte[] pixels, int img_width, int img_height, double contrast, ref int progress, int start_row, int end_row);
+
         private BitmapSource ConvertToBitmap(byte[] pixels, int width, int height)
         {
             int stride = width * 4;
@@ -83,7 +86,14 @@ namespace ContrasterIMG
 
                 threads[i] = new Thread(() =>
                 {
-                    ChangeContrastCpp(pixels, width, height, contrast, ref local_progresses[threadIndex], sRow, eRow);
+                    if(config_manager_.Config.Algorithm == AlgorithmSetting.Cpp)
+                    {
+                        ChangeContrastCpp(pixels, width, height, contrast, ref local_progresses[threadIndex], sRow, eRow);
+                    }
+                    else
+                    {
+                        ChangeContrastAsm(pixels, width, height, contrast, ref local_progresses[threadIndex], sRow, eRow);
+                    }
                 });
 
                 start_row = eRow + 1;

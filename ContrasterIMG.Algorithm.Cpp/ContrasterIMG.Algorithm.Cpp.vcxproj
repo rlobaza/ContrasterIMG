@@ -116,6 +116,9 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <EnableUAC>false</EnableUAC>
     </Link>
+    <PostBuildEvent>
+      <Command>if exist "$(SolutionDir)bin\$(Configuration)\net8.0-windows\" ( copy /Y "$(TargetPath)" "$(SolutionDir)bin\$(Configuration)\net8.0-windows\" )</Command>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
@@ -133,6 +136,9 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <EnableUAC>false</EnableUAC>
     </Link>
+    <PostBuildEvent>
+      <Command>if exist "$(SolutionDir)bin\$(Configuration)\net8.0-windows\" ( copy /Y "$(TargetPath)" "$(SolutionDir)bin\$(Configuration)\net8.0-windows\" )</Command>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="algorithm.h" />

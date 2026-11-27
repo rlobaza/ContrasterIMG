@@ -22,9 +22,16 @@
     <None Remove="Images\icon.ico" />
     <None Remove="Images\icon.png" />
     <None Remove="Images\load.png" />
+    <None Remove="Images\quality.png" />
     <None Remove="Images\save.png" />
+    <None Remove="Images\scale.png" />
     <None Remove="Images\time.png" />
     <None Remove="Images\upload.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ContrasterIMG.Algorithm.Asm\ContrasterIMG.Algorithm.Asm.vcxproj" />
+    <ProjectReference Include="..\ContrasterIMG.Algorithm.Cpp\ContrasterIMG.Algorithm.Cpp.vcxproj" />
   </ItemGroup>
 
   <ItemGroup>
@@ -38,7 +45,9 @@
     <Resource Include="Images\icon.ico" />
     <Resource Include="Images\icon.png" />
     <Resource Include="Images\load.png" />
+    <Resource Include="Images\quality.png" />
     <Resource Include="Images\save.png" />
+    <Resource Include="Images\scale.png" />
     <Resource Include="Images\time.png" />
     <Resource Include="Images\upload.png" />
   </ItemGroup>

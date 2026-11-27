@@ -86,7 +86,7 @@
 
                     <MenuItem Header="Preview quality">
                         <MenuItem.Icon>
-                            <Image Source="/Images/save.png"/>
+                            <Image Source="/Images/quality.png"/>
                         </MenuItem.Icon>
                         <RadioButton Content="Low" GroupName="PreviewQ" IsChecked="true" Click="Config_Change" x:Name="PreviewLQ"/>
                         <RadioButton Content="Medium" GroupName="PreviewQ" Click="Config_Change" x:Name="PreviewMQ"/>
@@ -95,7 +95,7 @@
 
                     <MenuItem Header="Preview scaling mode">
                         <MenuItem.Icon>
-                            <Image Source="/Images/save.png"/>
+                            <Image Source="/Images/scale.png"/>
                         </MenuItem.Icon>
                         <RadioButton Content="Pixelated" GroupName="PreviewScalingMode" IsChecked="true" Click="Config_Change" x:Name="PreviewModePixel"/>
                         <RadioButton Content="Smooth (Fast)" GroupName="PreviewScalingMode" Click="Config_Change" x:Name="PreviewModeFast"/>
